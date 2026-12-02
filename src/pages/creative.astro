@@ -1,7 +1,32 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const sections = [
+type Project = {
+  title: string;
+  href: string;
+  description: string;
+  tags: string[];
+  links?: { label: string; href: string }[];
+};
+
+const sections: { name: string; projects: Project[] }[] = [
+  {
+    name: 'Software',
+    projects: [
+      {
+        title: 'emma',
+        href: 'https://emma.now',
+        description:
+          'A messenger for people and coding agents. Agent sessions running in your terminal (Claude Code, Codex, opencode, Hermes) join the same chat as people: call one by name and it replies in a thread, answer its permission prompts from your phone, and watch its live terminal. A single self-hosted binary, with web, iOS, and desktop apps.',
+        tags: ['Messenger', 'Agents', 'Go', 'React', 'Tauri', 'iOS'],
+        links: [
+          { label: 'Docs', href: 'https://emma.now/docs' },
+          { label: 'GitHub', href: 'https://github.com/goddoe/emma' },
+          { label: 'YouTube', href: 'https://www.youtube.com/@emma-dot-now' },
+        ],
+      },
+    ],
+  },
   {
     name: 'Games',
     projects: [
@@ -49,6 +74,16 @@ const sections = [
                   {p.title}
                 </a>
                 <p class="project-desc">{p.description}</p>
+                {p.links && (
+                  <div class="project-links">
+                    {p.links.map((l, i) => (
+                      <>
+                        {i > 0 && ' · '}
+                        <a href={l.href}>{l.label}</a>
+                      </>
+                    ))}
+                  </div>
+                )}
                 <div class="project-tags">{p.tags.join(' · ')}</div>
               </li>
             ))}
@@ -97,6 +132,10 @@ const sections = [
     margin: 0.4rem 0;
     color: var(--color-muted);
     font-size: 0.95rem;
+  }
+  .project-links {
+    margin: 0 0 0.4rem;
+    font-size: 0.9rem;
   }
   .project-tags {
     font-size: 0.82rem;
