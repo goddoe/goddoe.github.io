@@ -9,6 +9,7 @@
       document.documentElement.dataset.lang = lang;
       document.documentElement.lang = lang;
       try { localStorage.setItem('lang', lang); } catch (e) {}
+      window.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
     });
   });
 </script>
