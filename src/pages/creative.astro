@@ -21,21 +21,24 @@ const sections = [
         title: 'What Lies Beyond',
         href: '/creative/what-lies-beyond/',
         description:
-          'A short narrative game about AI, truth, and what lies beyond the screen. Canvas-based, playable in the browser.',
+          'A short narrative game about AI, truth, and what lies beyond the screen. Canvas-based, playable in the browser. Made as a test of how far vibe coding with the LLMs of early 2026 could take a game.',
+        made: 'February 2026 · Claude Code · model not recorded',
         tags: ['Game', 'JavaScript', 'Canvas', 'Narrative'],
       },
       {
         title: 'What Lies Beyond 2',
         href: '/creative/what-lies-beyond-2/',
         description:
-          'A short narrative game — the sequel to What Lies Beyond. Canvas-based, playable in the browser.',
+          'A short narrative game — the sequel to What Lies Beyond. Canvas-based, playable in the browser. Made as a test of how far vibe coding with the LLMs of early 2026 could take a game.',
+        made: 'February 2026 · Claude Code (with Chrome DevTools MCP) · Claude Opus 4.6; story figures revised in August 2026 with Claude Fable 5',
         tags: ['Game', 'JavaScript', 'Canvas', 'Narrative'],
       },
       {
         title: 'What Lies Beyond 3',
         href: '/creative/what-lies-beyond-3/',
         description:
-          'A short narrative game — the third entry in the series. First-person 3D built with Three.js, playable in the browser.',
+          'A short narrative game — the third entry in the series. First-person 3D built with Three.js, playable in the browser. Made as a test of how far vibe coding with the LLMs of mid-2026 could take a game.',
+        made: 'August 2026 · Claude Code (with Chrome DevTools MCP) · Claude Fable 5; news photos generated with gpt-image-2',
         tags: ['Game', 'JavaScript', 'Three.js', 'Narrative'],
       },
     ],
@@ -61,6 +64,7 @@ const sections = [
                   {p.title}
                 </a>
                 <p class="project-desc">{p.description}</p>
+                {p.made && <p class="project-made">Made with: {p.made}</p>}
                 <div class="project-tags">{p.tags.join(' · ')}</div>
               </li>
             ))}
@@ -109,6 +113,11 @@ const sections = [
     margin: 0.4rem 0;
     color: var(--color-muted);
     font-size: 0.95rem;
+  }
+  .project-made {
+    margin: 0 0 0.4rem;
+    font-size: 0.85rem;
+    color: var(--color-muted);
   }
   .project-tags {
     font-size: 0.82rem;
